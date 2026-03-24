@@ -1,6 +1,7 @@
 package federicolepore.dao;
 
 import federicolepore.entities.Evento;
+import federicolepore.exceptions.NotFoundException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 
@@ -27,5 +28,11 @@ public class EvendoDAO {
 
     }
 
+    public Evento getById(long eventId) {
+        Evento e = entityManager.find(Evento.class, eventId);
+        if (e == null) throw new NotFoundException(eventId);
+        return e;
+    }
 
+    
 }

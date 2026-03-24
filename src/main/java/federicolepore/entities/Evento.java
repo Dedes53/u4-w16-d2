@@ -14,7 +14,7 @@ public class Evento {
     @Id //obbligatorio, per dire che sarà la primary key della tabella
     @GeneratedValue(strategy = GenerationType.IDENTITY) // per far gestire al db la creazione del valore di evento_id
     @Column(name = "evento_id")
-    private long evento_id;
+    private long id;
 
     @Column(name = "titolo")
     private String titolo;
@@ -46,7 +46,7 @@ public class Evento {
 
     // getters
     public long getEvento_id() {
-        return evento_id;
+        return id;
     }
 
     public String getTitolo() {
