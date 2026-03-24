@@ -5,11 +5,11 @@ import federicolepore.exceptions.NotFoundException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 
-public class EvendoDAO {
+public class EventoDAO {
 
     private final EntityManager entityManager;
 
-    public EvendoDAO(EntityManager entityManager) {
+    public EventoDAO(EntityManager entityManager) {
         this.entityManager = entityManager;
     }
 
@@ -28,11 +28,20 @@ public class EvendoDAO {
 
     }
 
-    public Evento getById(long eventId) {
-        Evento e = entityManager.find(Evento.class, eventId);
-        if (e == null) throw new NotFoundException(eventId);
+    public Evento getById(long eventoId) {
+        Evento e = entityManager.find(Evento.class, eventoId);
+        if (e == null) throw new NotFoundException(eventoId);
         return e;
     }
 
-    
+    public void delete(long eventoId) {
+        Evento e = this.getById(eventoId); //si ricicla il metodo per trovare l'id
+        EntityTransaction transaction = this.entityManager.getTransaction();
+        transaction.begin();
+        entityManager.remove(e);
+        transaction.commit();
+        System.out.println("L'evento " + e.getTitolo() + " è stato rimosso");
+    }
+
+
 }
