@@ -69,5 +69,16 @@ public class Evento {
         return numeroMassimoPartecipanti;
     }
 
+    @Override
+    public String toString() {
+        return "Evento{" +
+                "id=" + id +
+                ", name='" + titolo + '\'' +
+                ", data='" + dataEvento + '\'' +
+                ", descrizione='" + descrizione + '\'' +
+                ", studentType=" + tipoEvento + '\'' +
+                ", numero massimo di partecipanti= " + numeroMassimoPartecipanti +
+                '}';
+    }
 
 }

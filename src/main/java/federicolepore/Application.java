@@ -3,6 +3,7 @@ package federicolepore;
 import federicolepore.dao.EventoDAO;
 import federicolepore.entities.EventType;
 import federicolepore.entities.Evento;
+import federicolepore.exceptions.NotFoundException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -26,6 +27,18 @@ public class Application {
         eventoDao.saveEvento(e2);
         eventoDao.saveEvento(e3);
 
+        try {
+            Evento eFromDb = eventoDao.getById(2);
+            System.out.println(eFromDb);
+        } catch (NotFoundException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            eventoDao.delete(2);
+        } catch (NotFoundException e) {
+            System.out.println(e.getMessage());
+        }
 
         entityManager.close();
         entityManagerFactory.close();
